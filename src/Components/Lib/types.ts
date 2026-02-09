@@ -66,3 +66,37 @@ export interface WeeklyData {
 }
 
 export type AdminTab = "overview" | "appointments" | "barbers" | "settings"
+
+// Barber View Types
+export type BarberTab = "schedule" | "appointments" | "clients" | "earnings"
+
+export interface WorkSchedule {
+  day: string
+  dayIndex: number
+  enabled: boolean
+  startTime: string
+  endTime: string
+  breakStart?: string
+  breakEnd?: string
+}
+
+export interface Client {
+  id: number
+  name: string
+  email: string
+  phone: string
+  totalVisits: number
+  lastVisit: string
+  totalSpent: number
+  favoriteService: string
+  notes?: string
+}
+
+export interface BarberStats {
+  todayAppointments: number
+  weekAppointments: number
+  monthEarnings: number
+  completionRate: number
+  avgRating: number
+  totalClients: number
+}

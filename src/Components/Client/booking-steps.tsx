@@ -250,7 +250,7 @@ export function BookingSteps({
           >
             {[
               { icon: User, label: "Nombre completo", type: "text", key: "name", placeholder: "Tu nombre" },
-              { icon: Phone, label: "Telefono", type: "tel", key: "phone", placeholder: "+34 600 000 000" },
+              { icon: Phone, label: "Telefono", type: "tel", key: "phone", placeholder: "+57 600 000 000" },
               { icon: Mail, label: "Email", type: "email", key: "email", placeholder: "tu@email.com" },
             ].map((field, idx) => (
               <motion.div key={field.key}  custom={idx}>

@@ -1,5 +1,5 @@
 import { Calendar, Wallet, Users, Target } from "lucide-react"
-import type { Service, Barber, Appointment, Stat, WeeklyData } from "./types"
+import type { Service, Barber, Appointment, Stat, WeeklyData, WorkSchedule, Client, BarberStats } from "./types"
 
 // Client Services
 export const services: Service[] = [
@@ -147,4 +147,50 @@ export const weeklyData: WeeklyData[] = [
   { day: "Vie", appointments: 22, earnings: 680 },
   { day: "Sab", appointments: 25, earnings: 865 },
   { day: "Dom", appointments: 0, earnings: 0 },
+]
+
+// Barber View Data
+export const defaultWorkSchedule: WorkSchedule[] = [
+  { day: "Lunes", dayIndex: 1, enabled: true, startTime: "09:00", endTime: "19:00", breakStart: "13:00", breakEnd: "14:00" },
+  { day: "Martes", dayIndex: 2, enabled: true, startTime: "09:00", endTime: "19:00", breakStart: "13:00", breakEnd: "14:00" },
+  { day: "Miercoles", dayIndex: 3, enabled: true, startTime: "09:00", endTime: "19:00", breakStart: "13:00", breakEnd: "14:00" },
+  { day: "Jueves", dayIndex: 4, enabled: true, startTime: "09:00", endTime: "19:00", breakStart: "13:00", breakEnd: "14:00" },
+  { day: "Viernes", dayIndex: 5, enabled: true, startTime: "09:00", endTime: "20:00", breakStart: "13:00", breakEnd: "14:00" },
+  { day: "Sabado", dayIndex: 6, enabled: true, startTime: "10:00", endTime: "18:00" },
+  { day: "Domingo", dayIndex: 0, enabled: false, startTime: "10:00", endTime: "14:00" },
+]
+
+export const barberClients: Client[] = [
+  { id: 1, name: "Juan Garcia", email: "juan.garcia@email.com", phone: "+34 612 345 678", totalVisits: 24, lastVisit: "2026-01-28", totalSpent: 720, favoriteService: "Corte + Barba", notes: "Prefiere corte bajo en los lados" },
+  { id: 2, name: "Pedro Sanchez", email: "pedro.sanchez@email.com", phone: "+34 623 456 789", totalVisits: 18, lastVisit: "2026-01-25", totalSpent: 540, favoriteService: "Corte Clasico" },
+  { id: 3, name: "Luis Fernandez", email: "luis.f@email.com", phone: "+34 634 567 890", totalVisits: 12, lastVisit: "2026-01-27", totalSpent: 480, favoriteService: "Afeitado Premium", notes: "Piel sensible - usar productos hipoalergenicos" },
+  { id: 4, name: "Diego Torres", email: "diego.t@email.com", phone: "+34 645 678 901", totalVisits: 8, lastVisit: "2026-01-20", totalSpent: 680, favoriteService: "Experiencia VIP" },
+  { id: 5, name: "Roberto Diaz", email: "roberto.diaz@email.com", phone: "+34 656 789 012", totalVisits: 15, lastVisit: "2026-01-22", totalSpent: 525, favoriteService: "Tratamiento Capilar" },
+  { id: 6, name: "Alejandro Ruiz", email: "alex.ruiz@email.com", phone: "+34 667 890 123", totalVisits: 32, lastVisit: "2026-01-28", totalSpent: 960, favoriteService: "Corte + Barba", notes: "Cliente frecuente - ofrecer descuento fidelidad" },
+  { id: 7, name: "Fernando Moreno", email: "f.moreno@email.com", phone: "+34 678 901 234", totalVisits: 6, lastVisit: "2026-01-15", totalSpent: 240, favoriteService: "Corte Clasico" },
+  { id: 8, name: "Pablo Jimenez", email: "pablo.j@email.com", phone: "+34 689 012 345", totalVisits: 20, lastVisit: "2026-01-26", totalSpent: 800, favoriteService: "Corte + Barba" },
+]
+
+export const barberStats: BarberStats = {
+  todayAppointments: 6,
+  weekAppointments: 28,
+  monthEarnings: 2450,
+  completionRate: 96,
+  avgRating: 4.9,
+  totalClients: 156
+}
+
+export const barberAppointments: Appointment[] = [
+  { id: 1, client: "Juan Garcia", service: "Corte + Barba", barber: "Carlos Martinez", date: "2026-02-02", time: "09:00", status: "confirmed", price: 40 },
+  { id: 2, client: "Pedro Sanchez", service: "Corte Clasico", barber: "Carlos Martinez", date: "2026-02-02", time: "10:00", status: "confirmed", price: 25 },
+  { id: 3, client: "Luis Fernandez", service: "Afeitado Premium", barber: "Carlos Martinez", date: "2026-02-02", time: "11:00", status: "pending", price: 30 },
+  { id: 4, client: "Diego Torres", service: "Experiencia VIP", barber: "Carlos Martinez", date: "2026-02-02", time: "14:00", status: "confirmed", price: 85 },
+  { id: 5, client: "Roberto Diaz", service: "Corte Clasico", barber: "Carlos Martinez", date: "2026-02-02", time: "16:00", status: "pending", price: 25 },
+  { id: 6, client: "Alejandro Ruiz", service: "Corte + Barba", barber: "Carlos Martinez", date: "2026-02-02", time: "17:00", status: "confirmed", price: 40 },
+  { id: 7, client: "Fernando Moreno", service: "Tratamiento Capilar", barber: "Carlos Martinez", date: "2026-02-03", time: "09:30", status: "confirmed", price: 35 },
+  { id: 8, client: "Pablo Jimenez", service: "Corte + Barba", barber: "Carlos Martinez", date: "2026-02-03", time: "11:00", status: "pending", price: 40 },
+  { id: 9, client: "Juan Garcia", service: "Corte Clasico", barber: "Carlos Martinez", date: "2026-01-30", time: "10:00", status: "completed", price: 25 },
+  { id: 10, client: "Luis Fernandez", service: "Afeitado Premium", barber: "Carlos Martinez", date: "2026-01-29", time: "15:00", status: "completed", price: 30 },
+  { id: 11, client: "Diego Torres", service: "Corte + Barba", barber: "Carlos Martinez", date: "2026-01-28", time: "09:00", status: "cancelled", price: 40 },
+  { id: 12, client: "Roberto Diaz", service: "Corte Clasico", barber: "Carlos Martinez", date: "2026-01-27", time: "14:00", status: "cancelled", price: 25 },
 ]
